@@ -11,7 +11,8 @@ const { movieCatalog } = vi.hoisted(() => ({
     {
       id: 101,
       title: "Midnight Run",
-      overview: "A high-stakes chase across America that turns into a road trip adventure.",
+      overview:
+        "A high-stakes chase across America that turns into a road trip adventure.",
       poster_path: "/midnight-run.jpg",
       release_date: "1988-07-01",
       vote_average: 8.7,
@@ -19,7 +20,8 @@ const { movieCatalog } = vi.hoisted(() => ({
     {
       id: 102,
       title: "Neon Skyline",
-      overview: "A detective follows a trail of clues through a city that never sleeps.",
+      overview:
+        "A detective follows a trail of clues through a city that never sleeps.",
       poster_path: "/neon-skyline.jpg",
       release_date: "2024-11-12",
       vote_average: 7.8,
@@ -27,7 +29,8 @@ const { movieCatalog } = vi.hoisted(() => ({
     {
       id: 103,
       title: "The Quiet Harbor",
-      overview: "A writer returns to the coast to confront an unfinished chapter of her life.",
+      overview:
+        "A writer returns to the coast to confront an unfinished chapter of her life.",
       poster_path: "/quiet-harbor.jpg",
       release_date: "2025-02-04",
       vote_average: 7.2,
@@ -37,11 +40,17 @@ const { movieCatalog } = vi.hoisted(() => ({
 
 vi.mock("./service/api", () => ({
   getPopularMovies: vi.fn().mockResolvedValue(movieCatalog),
-  searchMovies: vi.fn().mockImplementation(async (query) =>
-    movieCatalog.filter((movie) => movie.title.toLowerCase().includes(query.toLowerCase())),
-  ),
+  searchMovies: vi
+    .fn()
+    .mockImplementation(async (query) =>
+      movieCatalog.filter((movie) =>
+        movie.title.toLowerCase().includes(query.toLowerCase()),
+      ),
+    ),
   buildImageUrl: (path) =>
-    path ? `https://image.tmdb.org/t/p/w500${path}` : "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c",
+    path
+      ? `https://image.tmdb.org/t/p/w500${path}`
+      : "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c",
 }));
 
 function FavoriteHarness() {
@@ -74,7 +83,7 @@ describe("movie app", () => {
     );
 
     expect(
-      await screen.findByRole("heading", { name: /find your next favorite film/i }),
+      await screen.findByRole("heading", { name: /popular now/i }),
     ).toBeInTheDocument();
 
     const posterTitles = await screen.findAllByText(/midnight run/i);
@@ -110,13 +119,54 @@ describe("movie app", () => {
     await user.clear(input);
     await user.type(input, "quiet");
 
-    const suggestionButtons = await screen.findAllByRole("button", { name: /the quiet harbor/i });
+    const suggestionButtons = await screen.findAllByRole("button", {
+      name: /the quiet harbor/i,
+    });
     expect(suggestionButtons.length).toBeGreaterThan(0);
 
     await user.click(screen.getByRole("button", { name: /search/i }));
 
     const quietResults = await screen.findAllByText(/the quiet harbor/i);
     expect(quietResults.length).toBeGreaterThan(0);
+  });
+
+  it("cycles through featured films independently of the grid", async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter>
+        <App />
+      </MemoryRouter>,
+    );
+    await user.click(screen.getByRole("button", { name: "Next movie" }));
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Oppenheimer",
+    );
+    await user.click(screen.getByRole("button", { name: "Previous movie" }));
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Dune: Part Two",
+    );
+    expect(screen.getAllByRole("article")).toHaveLength(3);
+  });
+
+  it("sorts by release year and searches with the keyboard", async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter>
+        <App />
+      </MemoryRouter>,
+    );
+    await screen.findAllByRole("article");
+    await user.selectOptions(screen.getByLabelText("Sort by"), "year");
+    expect(screen.getAllByRole("article")[0]).toHaveTextContent(
+      "The Quiet Harbor",
+    );
+    await user.keyboard("/neon{ArrowDown}{Enter}");
+    expect(
+      await screen.findByRole("heading", {
+        name: /results for .*neon skyline/i,
+      }),
+    ).toBeInTheDocument();
+    expect(await screen.findAllByRole("article")).toHaveLength(1);
   });
 
   it("adds and removes favorites from the context provider", async () => {
@@ -136,7 +186,9 @@ describe("movie app", () => {
 
     await user.click(screen.getByRole("button", { name: /remove favorite/i }));
     expect(screen.getByText("0")).toBeInTheDocument();
-    expect(JSON.parse(window.localStorage.getItem("movie-card-favorites") ?? "[]")).toEqual([]);
+    expect(
+      JSON.parse(window.localStorage.getItem("movie-card-favorites") ?? "[]"),
+    ).toEqual([]);
   });
 
   it("navigates to the favorites page and shows saved titles", async () => {
@@ -152,11 +204,15 @@ describe("movie app", () => {
 
     await user.click(screen.getByRole("link", { name: /favorites/i }));
 
-    expect(await screen.findByRole("heading", { name: /my favorites/i })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: /my favorites/i }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/no favorite movies yet/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole("link", { name: /browse movies/i }));
-    expect(await screen.findByRole("heading", { name: /find your next favorite film/i })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: /popular now/i }),
+    ).toBeInTheDocument();
   });
 
   it("allows toggling favorites from a movie card", async () => {
@@ -170,9 +226,13 @@ describe("movie app", () => {
       </MemoryRouter>,
     );
 
-    const favoriteButton = (await screen.findAllByRole("button", { name: /add .* to favorites/i }))[0];
+    const favoriteButton = (
+      await screen.findAllByRole("button", { name: /add .* to favorites/i })
+    )[0];
     await user.click(favoriteButton);
 
-    expect(JSON.parse(window.localStorage.getItem("movie-card-favorites") ?? "[]")).toHaveLength(1);
+    expect(
+      JSON.parse(window.localStorage.getItem("movie-card-favorites") ?? "[]"),
+    ).toHaveLength(1);
   });
 });

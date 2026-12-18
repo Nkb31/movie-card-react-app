@@ -1,110 +1,167 @@
-.topbar {
-  position: fixed;
+.bar,
+.brand,
+nav,
+nav a,
+form {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  position: absolute;
   top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.85rem clamp(1rem, 3vw, 2rem);
-  border-bottom: 1px solid rgba(49, 88, 96, 0.14);
-  background: rgba(247, 251, 250, 0.84);
-  backdrop-filter: blur(20px) saturate(125%);
-  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  width: 100%;
+  z-index: 3;
+  padding: 24px var(--edge);
+  gap: 5vw;
 }
-
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  font-size: 1.2rem;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  color: #19353d;
+  font-size: 25px;
+  font-weight: 850;
+  letter-spacing: -1.3px;
+  gap: 7px;
 }
-
-.brand-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.7rem;
-  background: linear-gradient(135deg, #39aebb, #e89a69);
+.brand img {
+  width: 35px;
+}
+nav {
+  gap: 32px;
+  color: #d1d1d2;
+  font-weight: 650;
+  font-size: 15px;
+}
+nav a {
+  gap: 7px;
+  position: relative;
+  padding: 10px 0;
+}
+nav a:hover,
+nav a[aria-current] {
   color: white;
-  box-shadow: 0 8px 20px rgba(50, 155, 175, 0.2);
 }
-
-.navbar {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.25s;
 }
-
-.nav-link,
-.favorites-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  padding: 0.8rem 1rem;
-  border-radius: 999px;
-  color: #49616a;
-  font-weight: 600;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+nav a[aria-current]::after,
+nav a:hover::after {
+  transform: scaleX(1);
 }
-
-.nav-link:hover,
-.favorites-pill:hover {
-  background: rgba(52, 126, 138, 0.08);
-  color: #173840;
-  transform: translateY(-1px);
+nav b {
+  color: var(--accent);
+  animation: pop 0.35s;
 }
-
-.nav-link--active {
-  background: rgba(66, 176, 187, 0.13);
-  color: #173840;
-  border: 1px solid rgba(51, 150, 160, 0.22);
+form {
+  position: relative;
+  margin-left: auto;
+  background: #19181a80;
+  border: var(--line);
+  border-radius: 24px;
+  height: 44px;
+  width: clamp(235px, 24vw, 380px);
+  backdrop-filter: blur(16px);
+  transition:
+    border-color 0.25s,
+    background 0.25s;
 }
-
-.favorites-pill {
-  background: rgba(66, 176, 187, 0.1);
-  border: 1px solid rgba(51, 150, 160, 0.22);
-  color: #173840;
+form:focus-within {
+  border-color: var(--accent);
+  background: #151619;
 }
-
-.favorites-pill span {
-  display: inline-grid;
+form button {
+  display: grid;
   place-items: center;
-  min-width: 1.5rem;
-  height: 1.5rem;
-  padding: 0 0.35rem;
-  border-radius: 50%;
-  background: #d98254;
-  color: white;
-  font-size: 0.75rem;
-  line-height: 1;
+  height: 100%;
+  width: 46px;
 }
-
-@media (max-width: 640px) {
-  .topbar {
-    padding-block: 0.7rem;
+form input {
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+  outline: none !important;
+}
+form input::placeholder {
+  color: #ccc;
+}
+kbd {
+  margin: 0 15px;
+  border: var(--line);
+  color: #ccc;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+.matches {
+  position: absolute;
+  top: calc(100% + 8px);
+  width: 100%;
+  background: #191a1e;
+  padding: 8px;
+  border: var(--line);
+  border-radius: 16px;
+  box-shadow: 0 15px 40px #0007;
+  animation: rise 0.2s var(--ease);
+}
+.matches button,
+.matches small {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.matches small {
+  color: var(--accent);
+}
+.matches button:hover,
+.highlight {
+  background: #ffffff18;
+}
+@media (max-width: 840px) {
+  .bar {
+    gap: 20px;
   }
-
+  nav {
+    gap: 16px;
+  }
   .brand {
-    font-size: 1.05rem;
+    font-size: 21px;
   }
-
-  .navbar {
-    gap: 0.15rem;
+}
+@media (max-width: 740px) {
+  .bar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-block: 15px;
+    gap: 12px;
   }
-
-  .favorites-pill {
+  form {
+    width: 100%;
+  }
+  nav {
+    font-size: 13px;
+  }
+  .brand img {
+    width: 26px;
+  }
+  kbd,
+  nav svg {
     display: none;
   }
-
-  .nav-link {
-    padding: 0.65rem 0.75rem;
+  .standalone {
+    padding-top: 155px;
+  }
+}
+@media (max-width: 370px) {
+  .brand {
+    font-size: 17px;
+    gap: 2px;
+  }
+  nav {
+    gap: 9px;
   }
 }

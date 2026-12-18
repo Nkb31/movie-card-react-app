@@ -1,0 +1,185 @@
+[
+  {
+    "id": 693134,
+    "title": "Dune: Part Two",
+    "overview": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, Paul endeavors to prevent a terrible future only he can foresee.",
+    "release_date": "2024-02-27",
+    "runtime": 167,
+    "vote_average": 8.143,
+    "poster_path": "/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+    "genre_ids": [
+      878,
+      12
+    ]
+  },
+  {
+    "id": 872585,
+    "title": "Oppenheimer",
+    "overview": "The story of J. Robert Oppenheimer's role in the development of the atomic bomb during World War II.",
+    "release_date": "2023-07-19",
+    "runtime": 181,
+    "vote_average": 8.024,
+    "poster_path": "/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+    "genre_ids": [
+      18,
+      36,
+      10752
+    ]
+  },
+  {
+    "id": 414906,
+    "title": "The Batman",
+    "overview": "In his second year of fighting crime, Batman uncovers corruption in Gotham City that connects to his own family while facing a serial killer known as the Riddler.",
+    "release_date": "2022-03-01",
+    "runtime": 177,
+    "vote_average": 7.7,
+    "poster_path": "/74xTEgt7R36Fpooo50r9T25onhq.jpg",
+    "genre_ids": [
+      80,
+      9648,
+      53
+    ]
+  },
+  {
+    "id": 569094,
+    "title": "Spider-Man: Across the Spider-Verse",
+    "overview": "After reuniting with Gwen Stacy, Brooklyn’s full-time, friendly neighborhood Spider-Man is catapulted across the Multiverse, where he encounters the Spider Society, a team of Spider-People charged with protecting the Multiverse's very existence. But when the heroes clash on how to handle a new threat, Miles finds himself pitted against the other Spiders and must set out on his own to save those he loves most.",
+    "release_date": "2023-05-31",
+    "runtime": 140,
+    "vote_average": 8.343,
+    "poster_path": "/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+    "genre_ids": [
+      16,
+      28,
+      12,
+      878
+    ]
+  },
+  {
+    "id": 157336,
+    "title": "Interstellar",
+    "overview": "The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.",
+    "release_date": "2014-11-04",
+    "runtime": 169,
+    "vote_average": 8.495,
+    "poster_path": "/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+    "genre_ids": [
+      12,
+      18,
+      878
+    ]
+  },
+  {
+    "id": 1022789,
+    "title": "Inside Out 2",
+    "overview": "Teenager Riley's mind headquarters is undergoing a sudden demolition to make room for something entirely unexpected: new Emotions! Joy, Sadness, Anger, Fear and Disgust, who’ve long been running a successful operation by all accounts, aren’t sure how to feel when Anxiety shows up. And it looks like she’s not alone.",
+    "release_date": "2024-06-11",
+    "runtime": 97,
+    "vote_average": 7.533,
+    "poster_path": "/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg",
+    "genre_ids": [
+      16,
+      12,
+      35,
+      10751
+    ]
+  },
+  {
+    "id": 76600,
+    "title": "Avatar: The Way of Water",
+    "overview": "Set more than a decade after the events of the first film, learn the story of the Sully family (Jake, Neytiri, and their kids), the trouble that follows them, the lengths they go to keep each other safe, the battles they fight to stay alive, and the tragedies they endure.",
+    "release_date": "2022-12-14",
+    "runtime": 192,
+    "vote_average": 7.575,
+    "poster_path": "/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
+    "genre_ids": [
+      28,
+      12,
+      878
+    ]
+  },
+  {
+    "id": 27205,
+    "title": "Inception",
+    "overview": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: \"inception\", the implantation of another person's idea into a target's subconscious.",
+    "release_date": "2010-07-15",
+    "runtime": 148,
+    "vote_average": 8.373,
+    "poster_path": "/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
+    "genre_ids": [
+      28,
+      878,
+      80
+    ]
+  },
+  {
+    "id": 155,
+    "title": "The Dark Knight",
+    "overview": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos unleashed by a rising criminal mastermind known to the terrified citizens of Gotham as the Joker.",
+    "release_date": "2008-07-16",
+    "runtime": 152,
+    "vote_average": 8.542,
+    "poster_path": "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    "genre_ids": [
+      28,
+      53,
+      80
+    ]
+  },
+  {
+    "id": 438631,
+    "title": "Dune",
+    "overview": "Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe to ensure the future of his family and his people. As malevolent forces explode into conflict over the planet's exclusive supply of the most precious resource in existence - a commodity capable of unlocking humanity's greatest potential - only those who can conquer their fear will survive.",
+    "release_date": "2021-09-15",
+    "runtime": 155,
+    "vote_average": 7.788,
+    "poster_path": "/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
+    "genre_ids": [
+      878,
+      12
+    ]
+  },
+  {
+    "id": 129,
+    "title": "Spirited Away",
+    "overview": "A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had to free her family.",
+    "release_date": "2001-07-20",
+    "runtime": 125,
+    "vote_average": 8.537,
+    "poster_path": "/jUo8cNmU400WtZiJss45HNXlQ2e.jpg",
+    "genre_ids": [
+      16,
+      10751,
+      14,
+      12
+    ]
+  },
+  {
+    "id": 24428,
+    "title": "The Avengers",
+    "overview": "When an unexpected enemy emerges and threatens global safety and security, Nick Fury, director of the international peacekeeping agency known as S.H.I.E.L.D., finds himself in need of a team to pull the world back from the brink of disaster. Spanning the globe, a daring recruitment effort begins!",
+    "release_date": "2012-04-25",
+    "runtime": 143,
+    "vote_average": 8.088,
+    "poster_path": "/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",
+    "genre_ids": [
+      878,
+      28,
+      12
+    ]
+  },
+  {
+    "id": 299536,
+    "title": "Avengers: Infinity War",
+    "overview": "As the Avengers and their allies have continued to protect the world from threats too large for any one hero to handle, a new danger has emerged from the cosmic shadows: Thanos. A despot of intergalactic infamy, his goal is to collect all six Infinity Stones, artifacts of unimaginable power, and use them to inflict his twisted will on all of reality. Everything the Avengers have fought for has led up to this moment - the fate of Earth and existence itself has never been more uncertain.",
+    "release_date": "2018-04-25",
+    "runtime": 149,
+    "vote_average": 8.246,
+    "poster_path": "/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg",
+    "genre_ids": [
+      12,
+      28,
+      878
+    ]
+  }
+]

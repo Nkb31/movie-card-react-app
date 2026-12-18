@@ -1,202 +1,137 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import Mc from "../components/Card";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ChevronDown,
+  SlidersHorizontal,
+  ArrowDownWideNarrow,
+} from "lucide-react";
+import Card from "../components/Card";
+import catalog from "../service/catalog.json";
+import { genres } from "../service/genres";
 import "../css/Home.css";
-import { buildImageUrl, getPopularMovies, searchMovies } from "../service/api";
 
-function Home() {
-  const [searchQ, setSearchQ] = useState("");
-  const [movies, setMovies] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(-1);
-  const [isSearchFocused, setIsSearchFocused] = useState(false);
-  const inputRef = useRef(null);
+const features = catalog.slice(0, 5);
 
-  useEffect(() => {
-    const loadPopularMovies = async () => {
-      setLoading(true);
-
-      try {
-        const popularMovies = await getPopularMovies();
-        setMovies(popularMovies);
-      } catch {
-        setMovies([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadPopularMovies();
-  }, []);
-
-  const runSearch = async (query) => {
-    const trimmedQuery = query.trim();
-    setLoading(true);
-
-    try {
-      const results = trimmedQuery ? await searchMovies(trimmedQuery) : await getPopularMovies();
-      setMovies(results);
-    } catch {
-      setMovies([]);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleSearch = async (e) => {
-    e.preventDefault();
-    const selectedMovie = recommendations[activeSuggestionIndex];
-
-    if (selectedMovie && searchQ.trim()) {
-      setSearchQ(selectedMovie.title);
-      await runSearch(selectedMovie.title);
-      return;
-    }
-
-    await runSearch(searchQ);
-  };
-
-  const handleSuggestionClick = async (title) => {
-    setSearchQ(title);
-    setActiveSuggestionIndex(-1);
-    await runSearch(title);
-    inputRef.current?.focus();
-  };
-
-  const handleKeyDown = (e) => {
-    if (!recommendations.length) {
-      return;
-    }
-
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setActiveSuggestionIndex((prev) => (prev + 1) % recommendations.length);
-    }
-
-    if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setActiveSuggestionIndex((prev) => (prev <= 0 ? recommendations.length - 1 : prev - 1));
-    }
-
-    if (e.key === "Enter" && activeSuggestionIndex >= 0) {
-      e.preventDefault();
-      const selectedMovie = recommendations[activeSuggestionIndex];
-      if (selectedMovie) {
-        handleSuggestionClick(selectedMovie.title);
-      }
-    }
-  };
-
-  const recommendations = useMemo(() => {
-    const query = searchQ.trim().toLowerCase();
-
-    if (!query) {
-      return movies.slice(0, 5);
-    }
-
-    const startsWithMatches = movies.filter((movie) =>
-      movie.title.toLowerCase().startsWith(query),
-    );
-    const containsMatches = movies.filter(
-      (movie) =>
-        movie.title.toLowerCase().includes(query) &&
-        !movie.title.toLowerCase().startsWith(query),
-    );
-
-    return [...startsWithMatches, ...containsMatches].slice(0, 5);
-  }, [movies, searchQ]);
-
-  const featuredMovie = useMemo(() => movies[0] ?? null, [movies]);
-
-  useEffect(() => {
-    if (!searchQ.trim()) {
-      setActiveSuggestionIndex(-1);
-    }
-  }, [searchQ]);
-
+function Spotlight() {
+  const [index, setIndex] = useState(0);
+  const movie = features[index];
+  const step = (offset) =>
+    setIndex((i) => (i + offset + features.length) % features.length);
   return (
-    <div className="Homepg">
-      <section className="hero-panel">
-        <div className="hero-copy">
-          <h1>Find your next favorite film.</h1>
-          <p className="hero-text">
-            Discover standout stories, cult classics, and new releases curated for your next movie night.
-          </p>
-
-          <form className="search-form" onSubmit={handleSearch}>
-            <div className="search-input-wrap">
-              <input
-                ref={inputRef}
-                type="text"
-                placeholder="Search for a movie"
-                value={searchQ}
-                onFocus={() => setIsSearchFocused(true)}
-                onBlur={() => setIsSearchFocused(false)}
-                onChange={(e) => {
-                  setSearchQ(e.target.value);
-                  setActiveSuggestionIndex(-1);
-                }}
-                onKeyDown={handleKeyDown}
-                aria-label="Search for movies"
-              />
-
-              {isSearchFocused && recommendations.length > 0 ? (
-                <div className="search-recommendations" aria-live="polite">
-                  {searchQ.trim() ? null : (
-                    <span className="search-suggestion search-suggestion--muted">Trending matches</span>
-                  )}
-
-                  {recommendations.map((movie, index) => (
-                    <button
-                      key={movie.id}
-                      type="button"
-                      className={`search-suggestion ${index === activeSuggestionIndex ? "search-suggestion--active" : ""}`}
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => handleSuggestionClick(movie.title)}
-                    >
-                      {movie.title}
-                    </button>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-
-            <button type="submit">Search</button>
-          </form>
+    <section className="hero" aria-label="Featured movies">
+      <div className="art" key={movie.id}>
+        <img src={`/hero-${movie.id}.jpg`} fetchPriority="high" alt="" />
+      </div>
+      <div aria-live="polite">
+        <Card movie={movie} key={movie.id} featured />
+      </div>
+      <div className="controls">
+        <div className="markers">
+          {features.map((m, i) => (
+            <button
+              key={m.id}
+              aria-label={`Feature ${m.title}`}
+              aria-current={index === i}
+              onClick={() => setIndex(i)}
+            />
+          ))}
         </div>
-
-        {featuredMovie ? (
-          <div className="hero-poster">
-            <img src={buildImageUrl(featuredMovie.poster_path)} alt={featuredMovie.title} />
-            <div className="hero-poster__badge">
-              <span>Now playing</span>
-              <strong>{featuredMovie.title}</strong>
-            </div>
-          </div>
-        ) : null}
-      </section>
-
-      <section className="catalogue-section" aria-live="polite">
-        <div className="section-header">
-          <div>
-            <h2>Browse the spotlight</h2>
-          </div>
-          <span>{movies.length} titles</span>
-        </div>
-
-        {loading ? (
-          <div className="loading-state">Loading movies...</div>
-        ) : movies.length > 0 ? (
-          <div className="Mcard">
-            {movies.map((mov) => (
-              <Mc movie={mov} key={mov.id} />
-            ))}
-          </div>
-        ) : (
-          <div className="NoResults">No movies found for that search.</div>
-        )}
-      </section>
-    </div>
+        <button
+          className="circle"
+          aria-label="Previous movie"
+          onClick={() => step(-1)}
+        >
+          <ChevronLeft />
+        </button>
+        <button
+          className="circle"
+          aria-label="Next movie"
+          onClick={() => step(1)}
+        >
+          <ChevronRight />
+        </button>
+      </div>
+    </section>
   );
 }
 
-export default Home;
+export default function Home({ movies, query }) {
+  const [genre, setGenre] = useState("");
+  const [sort, setSort] = useState("");
+  const available = new Set(movies?.flatMap((m) => m.genre_ids || []));
+  const list =
+    movies?.filter((m) => !genre || m.genre_ids?.includes(Number(genre))) || [];
+  if (sort === "rating") list.sort((a, b) => b.vote_average - a.vote_average);
+  if (sort === "year")
+    list.sort((a, b) =>
+      (b.release_date || "").localeCompare(a.release_date || ""),
+    );
+
+  return (
+    <>
+      {!query && <Spotlight />}
+      <section className={query ? "catalog standalone" : "catalog"}>
+        <header>
+          {query ? <h1>Results for “{query}”</h1> : <h2>Popular now</h2>}
+          <div className="filters">
+            <label>
+              <SlidersHorizontal size={16} />
+              <select
+                aria-label="Genre"
+                value={genre}
+                onChange={(e) => setGenre(e.target.value)}
+              >
+                <option value="">All genres</option>
+                {Object.entries(genres)
+                  .filter(([id]) => available.has(Number(id)))
+                  .sort((a, b) => a[1].localeCompare(b[1]))
+                  .map(([id, name]) => (
+                    <option key={id} value={id}>
+                      {name}
+                    </option>
+                  ))}
+              </select>
+              <ChevronDown size={15} />
+            </label>
+            <label>
+              <ArrowDownWideNarrow size={17} />
+              <select
+                aria-label="Sort by"
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+              >
+                <option value="">{query ? "Relevance" : "Popularity"}</option>
+                <option value="rating">Top rated</option>
+                <option value="year">Newest</option>
+              </select>
+              <ChevronDown size={15} />
+            </label>
+          </div>
+        </header>
+        {!movies ? (
+          <div className="grid" role="status" aria-label="Loading movies">
+            {Array.from({ length: 6 }, (_, i) => (
+              <div className="poster loading" key={i} />
+            ))}
+          </div>
+        ) : list.length ? (
+          <div className="grid" key={genre + sort}>
+            {list.map((movie) => (
+              <Card movie={movie} key={movie.id} />
+            ))}
+          </div>
+        ) : (
+          <div className="empty" role="status">
+            <h2>No movies found</h2>
+            <p>Try a different title or check the spelling.</p>
+            <Link to="/" className="primary">
+              Browse movies
+            </Link>
+          </div>
+        )}
+      </section>
+    </>
+  );
+}

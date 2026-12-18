@@ -1,42 +1,33 @@
-import "../css/Favorites.css";
+import { Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useMovieContexts } from "../contexts/useMovieContext";
-import Mc from "../components/Card";
+import Card from "../components/Card";
+import "../css/Favorites.css";
 
-function Fav() {
-  const { favorites, removeFavorite } = useMovieContexts();
-
+export default function Fav() {
+  const { favorites } = useMovieContexts();
   return (
-    <div className="favorites-page" aria-live="polite">
-      <header className="favorites-header">
-        <div>
-          <h1>My Favorites</h1>
-        </div>
+    <section className="catalog standalone">
+      <header>
+        <h1>My Favorites</h1>
         <span>{favorites.length} saved</span>
       </header>
-
-      {favorites.length > 0 ? (
-        <div className="Mcard">
+      {favorites.length ? (
+        <div className="grid">
           {favorites.map((movie) => (
-            <Mc
-              key={movie.id}
-              movie={movie}
-              isFavorite
-              onRemoveFavorite={removeFavorite}
-            />
+            <Card key={movie.id} movie={movie} />
           ))}
         </div>
       ) : (
-        <div className="empty-state">
+        <div className="empty">
+          <Heart size={44} />
           <h2>No favorite movies yet.</h2>
-          <p>Save a few titles from the home page and they will appear here.</p>
-          <Link className="empty-state__action" to="/">
+          <p>Tap the heart on a movie to save it here.</p>
+          <Link className="primary" to="/">
             Browse movies
           </Link>
         </div>
       )}
-    </div>
+    </section>
   );
 }
-
-export default Fav;

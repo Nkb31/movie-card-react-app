@@ -1,26 +1,103 @@
-.app-shell {
-  min-height: 100vh;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(233, 243, 241, 0.4));
+.primary,
+.secondary,
+.circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 750;
+  height: 48px;
+  padding: 0 23px;
+  border-radius: 12px;
 }
-
-.Mainc {
-  width: min(1280px, calc(100% - 32px));
-  margin: 0 auto;
-  padding: 7.5rem 0 3rem;
+.primary {
+  background: var(--accent);
+  color: #191307;
+}
+.secondary,
+.circle {
+  background: #ffffff14;
+  border: var(--line);
+  backdrop-filter: blur(12px);
+}
+.circle {
+  height: 42px;
+  width: 42px;
+  border-radius: 50%;
+  padding: 0;
+}
+.primary:hover {
+  background: #ffc765;
+}
+.secondary:hover,
+.circle:hover {
+  background: #ffffff32;
+}
+:is(.primary, .secondary, .circle):hover:not(:active) {
+  transform: translateY(-2px);
+}
+[aria-pressed="true"] svg {
+  color: var(--accent);
+  animation: pop 0.35s var(--ease);
+}
+.catalog {
+  padding: 24px var(--edge) 30px;
+  min-height: 40vh;
+}
+.standalone {
+  padding-top: 130px;
+  min-height: 90vh;
+}
+.catalog header {
   display: flex;
-  flex-direction: column;
-  gap: 2rem;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 22px;
 }
-
-@media (max-width: 768px) {
-  .Mainc {
-    width: min(100% - 24px, 1280px);
-    padding-top: 7.5rem;
+.catalog :is(h1, h2),
+.sheet h2 {
+  font-size: clamp(24px, 2vw, 34px);
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 30px 1.4vw;
+}
+footer {
+  color: #999ca5;
+  font-size: 12px;
+  padding: 30px var(--edge);
+}
+@media (max-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
-
-@media (max-width: 640px) {
-  .Mainc {
-    padding-top: 8rem;
+@media (max-width: 990px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+}
+@media (max-width: 740px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .catalog header {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+  }
+  .standalone {
+    padding-top: 160px;
   }
 }
