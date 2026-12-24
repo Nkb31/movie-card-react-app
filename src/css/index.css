@@ -57,7 +57,7 @@ p {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(9px);
+    translate: 0 9px;
   }
 }
 @keyframes pop {

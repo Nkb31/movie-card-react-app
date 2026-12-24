@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { MotionConfig } from "motion/react";
 import {
   Navigate,
   Route,
@@ -31,7 +32,7 @@ export default function App() {
 
   const movies = result?.query === query ? result.movies : null;
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Nav key={pathname + query} movies={movies || []} query={query} />
       <main>
         <Routes>
@@ -50,6 +51,6 @@ export default function App() {
       <footer>
         This product uses the TMDB API but is not endorsed or certified by TMDB.
       </footer>
-    </>
+    </MotionConfig>
   );
 }

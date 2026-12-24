@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { motion as Motion } from "motion/react";
 import { Film, Heart, Info, Star, X } from "lucide-react";
 import { useMovieContexts } from "../contexts/useMovieContext";
 import { buildImageUrl } from "../service/api";
@@ -19,14 +20,25 @@ function Favorite({ movie, label }) {
       }
       onClick={() => (saved ? removeFavorite(movie.id) : addFavorite(movie))}
     >
-      <Heart
-        key={String(saved)}
-        size={label ? 19 : 18}
-        fill={saved ? "currentColor" : "none"}
-      />
+      <Motion.span
+        className="heart"
+        initial={false}
+        animate={{ scale: saved ? 1.15 : 1, rotate: saved ? -8 : 0 }}
+        transition={{ type: "spring", stiffness: 640, damping: 13 }}
+      >
+        <Heart size={label ? 19 : 18} fill={saved ? "currentColor" : "none"} />
+      </Motion.span>
       {label && (saved ? "Saved" : "Add to favorites")}
     </button>
   );
+}
+
+function trackLight(event) {
+  if (event.pointerType !== "mouse") return;
+  const poster = event.currentTarget;
+  const bounds = poster.getBoundingClientRect();
+  poster.style.setProperty("--x", `${event.clientX - bounds.left}px`);
+  poster.style.setProperty("--y", `${event.clientY - bounds.top}px`);
 }
 
 function Poster({ movie }) {
@@ -96,13 +108,17 @@ export default function Card({ movie, featured = false }) {
           </div>
         </div>
       ) : (
-        <article className="card">
+        <Motion.article
+          className="card"
+          layout="position"
+          transition={{ layout: { type: "spring", stiffness: 325, damping: 32 } }}
+        >
           <button
             className="details"
             onClick={show}
             aria-label={`View ${movie.title}`}
           >
-            <span className="poster">
+            <span className="poster" onPointerMove={trackLight}>
               <Poster movie={movie} />
               {movie.vote_average > 0 && (
                 <span className="score">
@@ -119,7 +135,7 @@ export default function Card({ movie, featured = false }) {
             </small>
           </button>
           <Favorite movie={movie} />
-        </article>
+        </Motion.article>
       )}
       <dialog
         ref={dialog}

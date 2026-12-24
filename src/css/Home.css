@@ -41,8 +41,30 @@
     );
 }
 .feature-copy {
-  animation: rise 0.45s var(--ease);
   max-width: min(49vw, 690px);
+}
+.feature-copy > * {
+  animation: rise 0.42s var(--ease) backwards;
+}
+.feature-copy h1 { animation-delay: 40ms; }
+.feature-copy .meta { animation-delay: 80ms; }
+.feature-copy p { animation-delay: 120ms; }
+.feature-copy .actions { animation-delay: 160ms; }
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 741px) and (prefers-reduced-motion: no-preference) {
+    .hero {
+      view-timeline-name: --feature;
+    }
+    .art {
+      animation: drift linear both;
+      animation-timeline: --feature;
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes drift {
+      to { transform: translateY(12%); }
+    }
+  }
 }
 .eyebrow {
   display: flex;

@@ -155,8 +155,9 @@ describe("movie app", () => {
         <App />
       </MemoryRouter>,
     );
-    await screen.findAllByRole("article");
+    const cards = await screen.findAllByRole("article");
     await user.selectOptions(screen.getByLabelText("Sort by"), "year");
+    expect(screen.getAllByRole("article")[0]).toBe(cards[2]);
     expect(screen.getAllByRole("article")[0]).toHaveTextContent(
       "The Quiet Harbor",
     );

@@ -117,7 +117,7 @@ export default function Home({ movies, query }) {
             ))}
           </div>
         ) : list.length ? (
-          <div className="grid" key={genre + sort}>
+          <div className="grid">
             {list.map((movie) => (
               <Card movie={movie} key={movie.id} />
             ))}
