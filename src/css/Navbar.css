@@ -87,13 +87,6 @@ form input {
 form input::placeholder {
   color: #ccc;
 }
-kbd {
-  margin: 0 15px;
-  border: var(--line);
-  color: #ccc;
-  padding: 2px 7px;
-  border-radius: 5px;
-}
 .matches {
   position: absolute;
   top: calc(100% + 8px);
@@ -148,7 +141,6 @@ kbd {
   .brand img {
     width: 26px;
   }
-  kbd,
   nav svg {
     display: none;
   }

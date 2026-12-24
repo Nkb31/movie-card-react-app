@@ -106,7 +106,7 @@ export default function Nav({ movies, query }) {
             }
           }}
         />
-        {text ? (
+        {text && (
           <button
             type="button"
             aria-label="Clear"
@@ -120,8 +120,6 @@ export default function Nav({ movies, query }) {
           >
             <X size={17} />
           </button>
-        ) : (
-          <kbd>/</kbd>
         )}
         {open && matches.length > 0 && (
           <div className="matches">
